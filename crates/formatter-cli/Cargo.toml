@@ -1,0 +1,22 @@
+[package]
+name = "rustfmt-next"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Conservative syntax-aware Rust formatting: cli"
+readme = "README.md"
+[[bin]]
+name = "rustfmt-next"
+path = "src/main.rs"
+[[bin]]
+name = "cargo-fmt-next"
+path = "src/cargo_fmt_next.rs"
+[dependencies]
+clap.workspace = true
+formatter-config.workspace = true
+formatter-core.workspace = true
+ignore.workspace = true
+similar.workspace = true
+tempfile.workspace = true
+serde_json = "1"
+rayon = "1.12"
