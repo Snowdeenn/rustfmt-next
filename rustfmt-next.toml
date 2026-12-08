@@ -28,7 +28,7 @@ enum_discriminants = true
 match_arms = true
 binary_operators = true
 binary_operands = true
-multiline_conditions = true
+multiline_conditions = false
 trailing_comments = true
 mixed_local_types = "Separate"
 
@@ -49,13 +49,13 @@ default = "Allman"
 [expressions]
 binary_operator_position = "Leading"
 binary_operator_indent = "Aligned"
-condition_layout = "Vertical"
+condition_layout = "Auto"
 chain_layout = "Auto"
-if_spacing = 2
+if_spacing = 1
 preserve_parentheses = true
 
 [functions]
-parameters_layout = "Tall"
+parameters_layout = "Auto"
 arguments_layout = "Preserve"
 
 [numeric]
@@ -78,7 +78,7 @@ preserve_ascii_art = true
 
 [performance]
 parallel = true
-threads = 0
+threads = 3
 
 [safety]
 preserve_macros = true
