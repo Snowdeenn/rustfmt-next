@@ -1,0 +1,5 @@
+# Golden inputs and licensed upstream sources must remain unchanged.
+tests/fixtures/
+crates/*/tests/fixtures/
+crates/formatter-core/tests/corpus/
+examples/*.before.rs
