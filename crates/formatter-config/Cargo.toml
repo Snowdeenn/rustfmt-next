@@ -1,0 +1,14 @@
+[package]
+name = "rustfmt-next-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Conservative syntax-aware Rust formatting: config"
+readme = "README.md"
+[dependencies]
+serde.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+
+[lib]
+name = "formatter_config"
