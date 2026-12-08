@@ -1,0 +1,25 @@
+[package]
+name = "rustfmt-next-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Conservative syntax-aware Rust formatting: core"
+readme = "README.md"
+[dependencies]
+formatter-config.workspace = true
+formatter-parser.workspace = true
+thiserror.workspace = true
+tempfile.workspace = true
+tree-sitter.workspace = true
+unicode-width = "0.2"
+
+[dev-dependencies]
+proptest = "1.12"
+criterion = { version = "0.8", default-features = false }
+
+[[bench]]
+name = "formatting"
+harness = false
+
+[lib]
+name = "formatter_core"
