@@ -1,0 +1,114 @@
+# Stress-test configuration, not a guarantee of a 72-column hard limit.
+[general]
+edition = "2024"
+max_width = 72
+tab_spaces = 4
+hard_tabs = false
+newline_style = "Unix"
+preset = "systems"
+
+[backend]
+rustfmt = false
+toolchain = "stable"
+fallback = "Error"
+
+[alignment]
+enabled = true
+local_variables = true
+local_variable_types = true
+constants = true
+statics = true
+assignments = true
+compound_assignments = true
+assignment_operator_anchor = "Equals"
+function_parameters = true
+struct_fields = true
+struct_initializers = true
+enum_discriminants = true
+match_arms = true
+binary_operators = true
+binary_operands = true
+multiline_conditions = true
+trailing_comments = true
+mixed_local_types = "Together"
+
+[alignment.groups]
+consecutive_only = true
+same_scope_only = true
+break_on_blank_line = false
+break_on_comment = true
+break_on_attribute = true
+break_on_multiline = false
+max_padding = 12
+respect_max_width = true
+minimum_group_size = 2
+
+[braces]
+default = "Allman"
+functions = "Allman"
+methods = "KR"
+structures = "Allman"
+unions = "Allman"
+enumerations = "Allman"
+implementations = "Allman"
+traits = "KR"
+modules = "Allman"
+extern_blocks = "KR"
+if_expressions = "KR"
+else_expressions = "Stroustrup"
+for_loops = "Allman"
+while_loops = "KR"
+loop_expressions = "Allman"
+match_expressions = "Allman"
+match_arm_blocks = "KR"
+struct_literals = "Allman"
+unsafe_blocks = "Allman"
+async_blocks = "KR"
+const_blocks = "Allman"
+closures = "KR"
+anonymous_blocks = "Allman"
+
+[expressions]
+binary_operator_position = "Leading"
+binary_operator_indent = "Fixed"
+condition_layout = "Vertical"
+chain_layout = "Vertical"
+if_spacing = 2
+preserve_parentheses = true
+
+[functions]
+parameters_layout = "Tall"
+arguments_layout = "Tall"
+
+[numeric]
+hex_literal_case = "Lower"
+hex_grouping = true
+hex_group_size = 2
+binary_grouping = true
+binary_group_size = 8
+decimal_grouping = true
+decimal_group_size = 3
+preserve_suffixes = true
+
+[comments]
+wrap = false
+max_width = 72
+align_trailing = true
+preserve_documentation = true
+format_doc_code = false
+preserve_ascii_art = true
+
+[performance]
+parallel = true
+threads = 4
+
+[safety]
+preserve_macros = true
+preserve_strings = true
+preserve_comments = true
+preserve_attributes = true
+validate_syntax = true
+validate_tokens = true
+validate_idempotence = true
+reject_invalid_input = true
+fail_on_validation_error = true
