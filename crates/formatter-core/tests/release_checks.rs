@@ -11,13 +11,15 @@ fn nightly_backend() {
     assert_eq!(format(&out, &config).unwrap(), out);
 }
 #[test]
-fn advanced_fixture_compiles_before_and_after() {
+fn advanced_fixture_compiles_before_and_after()
+{
     let source = "struct S{x:u32,width:u64}\nimpl S{fn size(&self)->u64{let row=self.x as u64;let longer=self.width;if row>0 && longer>0 {row+longer}else{0}}}\nconst MASK:u64=0xdeadbeef;\n";
     let mut config = Config::preset("systems").unwrap();
     config.backend.rustfmt = false;
     let formatted = format(source, &config).unwrap();
-    let dir = tempfile::tempdir().unwrap();
-    for (name, code) in [("before", source), ("after", formatted.as_str())] {
+    let dir       = tempfile::tempdir().unwrap();
+    for (name, code) in [("before", source), ("after", formatted.as_str())]
+    {
         let path = dir.path().join(format!("{name}.rs"));
         std::fs::write(&path, code).unwrap();
         let output = std::process::Command::new("rustc")

@@ -64,28 +64,31 @@ pub struct Alignment {
     pub mixed_local_types: MixedLocalTypes,
     pub groups: AlignmentGroups,
 }
-impl Default for Alignment {
-    fn default() -> Self {
-        Self {
-            enabled: false,
-            local_variables: true,
-            local_variable_types: true,
-            constants: true,
-            statics: true,
-            assignments: true,
-            compound_assignments: true,
+impl Default for Alignment
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            enabled:                    false,
+            local_variables:            true,
+            local_variable_types:       true,
+            constants:                  true,
+            statics:                    true,
+            assignments:                true,
+            compound_assignments:       true,
             assignment_operator_anchor: AssignmentOperatorAnchor::Equals,
-            function_parameters: true,
-            struct_fields: true,
-            struct_initializers: true,
-            enum_discriminants: true,
-            match_arms: true,
-            binary_operators: false,
-            binary_operands: false,
-            multiline_conditions: false,
-            trailing_comments: false,
-            mixed_local_types: MixedLocalTypes::Separate,
-            groups: AlignmentGroups::default(),
+            function_parameters:        true,
+            struct_fields:              true,
+            struct_initializers:        true,
+            enum_discriminants:         true,
+            match_arms:                 true,
+            binary_operators:           false,
+            binary_operands:            false,
+            multiline_conditions:       false,
+            trailing_comments:          false,
+            mixed_local_types:          MixedLocalTypes::Separate,
+            groups:                     AlignmentGroups::default(),
         }
     }
 }
@@ -114,18 +117,21 @@ pub struct AlignmentGroups {
     pub respect_max_width: bool,
     pub minimum_group_size: usize,
 }
-impl Default for AlignmentGroups {
-    fn default() -> Self {
-        Self {
-            consecutive_only: true,
-            same_scope_only: true,
+impl Default for AlignmentGroups
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            consecutive_only:    true,
+            same_scope_only:     true,
             break_on_blank_line: true,
-            break_on_comment: true,
-            break_on_attribute: true,
-            break_on_multiline: true,
-            max_padding: 32,
-            respect_max_width: true,
-            minimum_group_size: 2,
+            break_on_comment:    true,
+            break_on_attribute:  true,
+            break_on_multiline:  true,
+            max_padding:         32,
+            respect_max_width:   true,
+            minimum_group_size:  2,
         }
     }
 }
@@ -148,15 +154,18 @@ pub enum NewlineStyle {
     Preserve,
 }
 
-impl Default for General {
-    fn default() -> Self {
-        Self {
-            edition: "2024".into(),
-            max_width: 100,
-            tab_spaces: 4,
-            hard_tabs: false,
+impl Default for General
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            edition:       "2024".into(),
+            max_width:     100,
+            tab_spaces:    4,
+            hard_tabs:     false,
             newline_style: NewlineStyle::Preserve,
-            preset: "default".into(),
+            preset:        "default".into(),
         }
     }
 }
@@ -173,49 +182,61 @@ pub enum Fallback {
     Error,
     Preserve,
 }
-impl Default for Backend {
-    fn default() -> Self {
-        Self {
-            rustfmt: true,
+impl Default for Backend
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            rustfmt:   true,
             toolchain: "stable".into(),
-            fallback: Fallback::Error,
+            fallback:  Fallback::Error,
         }
     }
 }
 
-impl Config {
-    pub fn preset(name: &str) -> Result<Self, Error> {
+impl Config
+{
+    pub fn preset(name: &str) -> Result<Self, Error>
+    {
         let mut config = Self::default();
-        match name {
-            "default" => {}
+        match name
+        {
+            "default" =>
+            {
+            }
             "preserve" => config.backend.rustfmt = false,
-            "systems" | "gpuopen" => {
-                config.general.max_width = 120;
-                config.alignment.enabled = true;
-                config.alignment.binary_operators = true;
-                config.alignment.binary_operands = true;
-                config.alignment.multiline_conditions = true;
-                config.alignment.trailing_comments = true;
-                config.braces.default = BraceStyle::Allman;
+            "systems" | "gpuopen" =>
+            {
+                config.general.max_width                    = 120;
+                config.alignment.enabled                    = true;
+                config.alignment.binary_operators           = true;
+                config.alignment.binary_operands            = true;
+                config.alignment.multiline_conditions       = true;
+                config.alignment.trailing_comments          = true;
+                config.braces.default                       = BraceStyle::Allman;
                 config.expressions.binary_operator_position = OperatorPosition::Leading;
-                config.expressions.condition_layout = Layout::Vertical;
-                config.expressions.if_spacing = Some(2);
-                config.expressions.chain_layout = Layout::Auto;
-                config.numeric.hex_literal_case = HexCase::Upper;
-                config.numeric.hex_grouping = true;
-                config.numeric.binary_grouping = true;
-                config.functions.parameters_layout = Layout::Tall;
-                if name == "gpuopen" {
+                config.expressions.condition_layout         = Layout::Vertical;
+                config.expressions.if_spacing               = Some(2);
+                config.expressions.chain_layout             = Layout::Auto;
+                config.numeric.hex_literal_case             = HexCase::Upper;
+                config.numeric.hex_grouping                 = true;
+                config.numeric.binary_grouping              = true;
+                config.functions.parameters_layout          = Layout::Tall;
+                if name == "gpuopen"
+                {
                     config.alignment.assignment_operator_anchor = AssignmentOperatorAnchor::Start;
                 }
             }
-            "compact" => {
-                config.braces.default = BraceStyle::KR;
-                config.expressions.chain_layout = Layout::Auto;
-                config.functions.arguments_layout = Layout::Auto;
+            "compact" =>
+            {
+                config.braces.default              = BraceStyle::KR;
+                config.expressions.chain_layout    = Layout::Auto;
+                config.functions.arguments_layout  = Layout::Auto;
                 config.functions.parameters_layout = Layout::Auto;
             }
-            _ => {
+            _ =>
+            {
                 return Err(Error::Invalid(format!(
                     "unknown preset `{name}`; use default, systems, gpuopen, compact or preserve"
                 )));
@@ -226,23 +247,30 @@ impl Config {
     }
 
     /// Select a preset first, then overlay explicit TOML values.
+
     /// A CLI preset overrides the preset name but not explicit file options.
-    pub fn from_toml(source: &str, cli_preset: Option<&str>) -> Result<Self, Error> {
-        Self::from_toml_with_overrides(source, cli_preset, |_| {})
+
+    pub fn from_toml(source: &str, cli_preset: Option<&str>) -> Result<Self, Error>
+    {
+        Self::from_toml_with_overrides(source, cli_preset, |_|
+            {
+            })
     }
 
     /// Apply command-line overrides before validating the resolved configuration.
+
     pub fn from_toml_with_overrides(
         source: &str,
         cli_preset: Option<&str>,
         overrides: impl FnOnce(&mut Self),
-    ) -> Result<Self, Error> {
+    ) -> Result<Self, Error>
+    {
         let raw: toml::Value = toml::from_str(source)?;
         let file_preset = raw
             .get("general")
             .and_then(|g| g.get("preset"))
             .and_then(|p| p.as_str());
-        let name = cli_preset.or(file_preset).unwrap_or("default").to_owned();
+        let name     = cli_preset.or(file_preset).unwrap_or("default").to_owned();
         let mut base = toml::Value::try_from(Self::preset(&name)?)?;
         merge(&mut base, raw);
         let mut config: Self = base.try_into()?;
@@ -252,28 +280,33 @@ impl Config {
         Ok(config)
     }
 
-    pub fn validate(&self) -> Result<(), Error> {
+    pub fn validate(&self) -> Result<(), Error>
+    {
         Self::preset(&self.general.preset)?;
-        if self.general.edition != "2024" {
+        if self.general.edition != "2024"
+        {
             return Err(Error::Invalid("only edition 2024 is supported".into()));
         }
-        if !(20..=1000).contains(&self.general.max_width) {
+        if !(20..=1000).contains(&self.general.max_width)
+        {
             return Err(Error::Invalid(
-                "general.max_width must be between 20 and 1000".into(),
-            ));
+                    "general.max_width must be between 20 and 1000".into(),
+                ));
         }
-        if !(1..=16).contains(&self.general.tab_spaces) {
+        if !(1..=16).contains(&self.general.tab_spaces)
+        {
             return Err(Error::Invalid(
-                "general.tab_spaces must be between 1 and 16".into(),
-            ));
+                    "general.tab_spaces must be between 1 and 16".into(),
+                ));
         }
         if !matches!(
             self.backend.toolchain.as_str(),
             "stable" | "beta" | "nightly"
-        ) {
+        )
+        {
             return Err(Error::Invalid(
-                "backend.toolchain must be stable, beta or nightly".into(),
-            ));
+                    "backend.toolchain must be stable, beta or nightly".into(),
+                ));
         }
         let groups = &self.alignment.groups;
         if !groups.consecutive_only
@@ -281,56 +314,74 @@ impl Config {
             || !groups.break_on_comment
             || !groups.break_on_attribute
         {
-            return Err(Error::Invalid("alignment groups require consecutive_only, same_scope_only, break_on_comment and break_on_attribute = true; relaxed boundaries are not supported".into()));
+            return Err(Error::Invalid("alignment groups require consecutive_only, same_scope_only, break_on_comment and break_on_attribute = true; relaxed boundaries are not supported"
+                .into()));
         }
-        if !(2..=1024).contains(&groups.minimum_group_size) || groups.max_padding > 256 {
+        if !(2..=1024).contains(&groups.minimum_group_size)
+            || groups.max_padding > 256
+        {
             return Err(Error::Invalid(
-                "alignment.groups.minimum_group_size must be 2–1024 and max_padding must be 0–256"
-                    .into(),
-            ));
+                    "alignment.groups.minimum_group_size must be 2–1024 and max_padding must be 0–256".into(),
+                ));
         }
         self.braces.validate()?;
         self.expressions.validate()?;
         self.numeric.validate()?;
         self.comments.validate()?;
         self.safety.validate()?;
-        if self.performance.threads > 256 {
+        if self.performance.threads > 256
+        {
             return Err(Error::Invalid("performance.threads must be 0–256".into()));
         }
         Ok(())
     }
 
-    pub fn to_toml(&self) -> Result<String, Error> {
+    pub fn to_toml(&self) -> Result<String, Error>
+    {
         Ok(toml::to_string_pretty(self)?)
     }
 }
-fn merge(base: &mut toml::Value, overlay: toml::Value) {
-    if let (Some(a), Some(b)) = (base.as_table_mut(), overlay.as_table()) {
-        for (k, v) in b {
-            if let Some(old) = a.get_mut(k) {
+fn merge(base: &mut toml::Value, overlay: toml::Value)
+{
+    if let (Some(a), Some(b)) = (base.as_table_mut(), overlay.as_table())
+    {
+        for (k, v) in b
+        {
+            if let Some(old) = a.get_mut(k)
+            {
                 merge(old, v.clone());
-            } else {
+            }
+            else
+            {
                 a.insert(k.clone(), v.clone());
             }
         }
-    } else {
+    }
+    else
+    {
         *base = overlay;
     }
 }
 
 /// The nearest ancestor configuration wins. Read errors are never hidden.
-pub fn discover(start: &Path) -> Result<Option<PathBuf>, Error> {
-    for directory in start.ancestors() {
+pub fn discover(start: &Path) -> Result<Option<PathBuf>, Error>
+{
+    for directory in start.ancestors()
+    {
         let path = directory.join(FILE_NAME);
-        match fs::metadata(&path) {
+        match fs::metadata(&path)
+        {
             Ok(m) if m.is_file() => return Ok(Some(path)),
-            Ok(_) => {
+            Ok(_) =>
+            {
                 return Err(Error::Invalid(format!(
                     "{} is not a regular file",
                     path.display()
                 )));
             }
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound =>
+            {
+            }
             Err(e) => return Err(e.into()),
         }
     }
@@ -338,27 +389,31 @@ pub fn discover(start: &Path) -> Result<Option<PathBuf>, Error> {
 }
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     #[test]
-    fn strict_options() {
+    fn strict_options()
+    {
         for input in [
             "[alignment]\nnot_an_option=true",
             "[general]\nmax_wdth=80",
             "[general]\nmax_width=0",
             "[general]\nedition='2021'",
             "[backend]\nfallback='Ignore'",
-        ] {
+        ]
+        {
             assert!(Config::from_toml(input, None).is_err(), "{input}");
         }
     }
     #[test]
-    fn presets_and_roundtrip() {
+    fn presets_and_roundtrip()
+    {
         let c = Config::from_toml(
             "[general]\npreset='preserve'\n[backend]\nrustfmt=true",
             None,
         )
-        .unwrap();
+            .unwrap();
         assert!(c.backend.rustfmt);
         assert_eq!(
             Config::from_toml(&c.to_toml().unwrap(), None)
@@ -381,11 +436,14 @@ mod tests {
 }
 
 #[cfg(test)]
-mod alignment_tests {
+mod alignment_tests
+{
     use super::*;
     #[test]
-    fn supported_and_unsupported_group_settings() {
-        let c = Config::from_toml("[alignment]\nenabled=true\nmixed_local_types='Together'\n[alignment.groups]\nbreak_on_multiline=false\nbreak_on_blank_line=false\nmax_padding=0\n",None).unwrap();
+    fn supported_and_unsupported_group_settings()
+    {
+        let c = Config::from_toml("[alignment]\nenabled=true\nmixed_local_types='Together'\n[alignment.groups]\nbreak_on_multiline=false\nbreak_on_blank_line=false\nmax_padding=0\n",None)
+            .unwrap();
         assert_eq!(c.alignment.mixed_local_types, MixedLocalTypes::Together);
         assert_eq!(
             Config::from_toml(&c.to_toml().unwrap(), None)
@@ -404,17 +462,20 @@ mod alignment_tests {
             "[alignment.groups]\nconsecutive_only=false",
             "[alignment.groups]\nbreak_on_comment=false",
             "[alignment.groups]\nbreak_on_attribute=false",
-        ] {
+        ]
+        {
             assert!(Config::from_toml(input, None).is_err(), "{input}");
         }
     }
 }
 
 #[cfg(test)]
-mod phase2_tests {
+mod phase2_tests
+{
     use super::*;
     #[test]
-    fn complete_phase2_options_roundtrip() {
+    fn complete_phase2_options_roundtrip()
+    {
         let input = "[alignment]\nenabled=true\nstatics=false\nassignments=false\ncompound_assignments=false\nassignment_operator_anchor='Start'\nfunction_parameters=false\nstruct_fields=false\nstruct_initializers=false\nenum_discriminants=false\nmatch_arms=false\n";
         let c = Config::from_toml(input, None).unwrap();
         let roundtrip = Config::from_toml(&c.to_toml().unwrap(), None).unwrap();
@@ -438,7 +499,8 @@ mod phase2_tests {
             "[alignment]\nstatics='true'",
             "[alignment]\nmatch_arms=1",
             "[alignment]\nnot_an_option=true",
-        ] {
+        ]
+        {
             assert!(Config::from_toml(input, None).is_err(), "{input}");
         }
     }

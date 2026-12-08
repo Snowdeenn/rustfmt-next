@@ -5,42 +5,58 @@ use std::{collections::BTreeMap, ops::Range};
 use tree_sitter::Node;
 use unicode_width::UnicodeWidthStr;
 
-pub fn width(text: &str, initial: usize, tabs: usize) -> usize {
+pub fn width(text: &str, initial: usize, tabs: usize) -> usize
+{
     let mut col = initial;
-    for (i, part) in text.split('\t').enumerate() {
-        if i > 0 {
+    for (i, part) in text.split('\t').enumerate()
+    {
+        if i > 0
+        {
             col += tabs - col % tabs;
         }
         col += UnicodeWidthStr::width(part);
     }
     col
 }
-pub fn line_start(source: &str, at: usize) -> usize {
-    source[..at].rfind('\n').map_or(0, |p| p + 1)
+pub fn line_start(source: &str, at: usize) -> usize
+{
+    source[..at]
+        .rfind('\n')
+        .map_or(0, |p| p + 1)
 }
-pub fn base_indent(source: &str, at: usize) -> &str {
+pub fn base_indent(source: &str, at: usize) -> &str
+{
     let tail = &source[line_start(source, at)..];
-    &tail[..tail.find(|c| c != ' ' && c != '\t').unwrap_or(tail.len())]
+    &tail[..tail
+        .find(|c| c != ' ' && c != '\t')
+        .unwrap_or(tail.len())]
 }
-pub fn newline(source: &str, config: &Config) -> &'static str {
-    match config.general.newline_style {
+pub fn newline(source: &str, config: &Config) -> &'static str
+{
+    match config.general.newline_style
+    {
         formatter_config::NewlineStyle::Windows => "\r\n",
         formatter_config::NewlineStyle::Preserve if source.contains("\r\n") => "\r\n",
         _ => "\n",
     }
 }
-pub fn indent(columns: usize, config: &Config) -> String {
-    if config.general.hard_tabs {
+pub fn indent(columns: usize, config: &Config) -> String
+{
+    if config.general.hard_tabs
+    {
         format!(
             "{}{}",
             "\t".repeat(columns / config.general.tab_spaces),
             " ".repeat(columns % config.general.tab_spaces)
         )
-    } else {
+    }
+    else
+    {
         " ".repeat(columns)
     }
 }
-pub fn container(kind: &str) -> bool {
+pub fn container(kind: &str) -> bool
+{
     matches!(
         kind,
         "block"
@@ -51,11 +67,14 @@ pub fn container(kind: &str) -> bool {
             | "field_initializer_list"
     )
 }
-pub fn depth(node: Node<'_>) -> usize {
+pub fn depth(node: Node<'_>) -> usize
+{
     let mut parent = node.parent();
-    let mut count = 0;
-    while let Some(p) = parent {
-        if container(p.kind()) {
+    let mut count  = 0;
+    while let Some(p) = parent
+    {
+        if container(p.kind())
+        {
             count += 1;
         }
         parent = p.parent();
@@ -63,38 +82,41 @@ pub fn depth(node: Node<'_>) -> usize {
     count
 }
 /// Layout depth also includes hanging call/parameter lists around a block.
-pub fn layout_depth(node: Node<'_>) -> usize {
+pub fn layout_depth(node: Node<'_>) -> usize
+{
     let mut parent = node.parent();
-    let mut count = depth(node);
-    while let Some(p) = parent {
-        if matches!(p.kind(), "arguments" | "parameters" | "closure_parameters") {
+    let mut count  = depth(node);
+    while let Some(p) = parent
+    {
+        if matches!(p.kind(), "arguments" | "parameters" | "closure_parameters")
+        {
             count += 1;
         }
         parent = p.parent();
     }
     count
 }
-pub fn token<'a>(node: Node<'a>, kind: &str) -> Option<Node<'a>> {
+pub fn token<'a>(node: Node<'a>, kind: &str) -> Option<Node<'a>>
+{
     let mut c = node.walk();
-    node.children(&mut c).find(|n| n.kind() == kind)
+    node
+        .children(&mut c)
+        .find(|n| n.kind() == kind)
 }
-pub fn frozen(node: Node<'_>, protected: &[Range<usize>]) -> bool {
+pub fn frozen(node: Node<'_>, protected: &[Range<usize>]) -> bool
+{
     let at = node.start_byte();
-    let i = protected.partition_point(|p| p.end <= at);
+    let i  = protected.partition_point(|p| p.end <= at);
     protected
         .get(i)
         .is_some_and(|p| p.start <= at && p.end >= node.end_byte())
 }
 #[derive(Default)]
 pub struct Edits(BTreeMap<(usize, usize), String>);
-impl Edits {
-    pub fn gap(
-        &mut self,
-        source: &str,
-        mut range: Range<usize>,
-        replacement: String,
-        protected: &[Range<usize>],
-    ) {
+impl Edits
+{
+    pub fn gap(&mut self, source: &str, mut range: Range<usize>, replacement: String, protected: &[Range<usize>],)
+    {
         // Tree-sitter includes CR in a line-comment node. Treat the adjacent
         // unprotected CR+LF as one delimiter, never append a second CR.
         if range.start > 0
@@ -113,10 +135,13 @@ impl Edits {
             self.0.insert((range.start, range.end), replacement);
         }
     }
-    pub fn finish(self) -> Vec<Edit> {
-        self.0
+    pub fn finish(self) -> Vec<Edit>
+    {
+        self
+            .0
             .into_iter()
-            .map(|((start, end), replacement)| Edit {
+            .map(|((start, end), replacement)| Edit
+            {
                 range: start..end,
                 replacement,
             })

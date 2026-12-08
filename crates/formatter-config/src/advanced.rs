@@ -39,8 +39,10 @@ pub struct Braces {
     pub closures: Option<BraceStyle>,
     pub anonymous_blocks: Option<BraceStyle>,
 }
-impl Braces {
-    pub fn validate(&self) -> Result<(), Error> {
+impl Braces
+{
+    pub fn validate(&self) -> Result<(), Error>
+    {
         let values = [
             self.default,
             self.functions.unwrap_or(self.default),
@@ -70,7 +72,8 @@ impl Braces {
             .iter()
             .any(|v| matches!(v, BraceStyle::GNU | BraceStyle::Whitesmiths))
         {
-            return Err(Error::Invalid("GNU and Whitesmiths brace indentation are not supported; use Allman, KR, Stroustrup or Preserve".into()));
+            return Err(Error::Invalid("GNU and Whitesmiths brace indentation are not supported; use Allman, KR, Stroustrup or Preserve"
+                .into()));
         }
         Ok(())
     }
@@ -106,24 +109,33 @@ pub struct Expressions {
     pub if_spacing: Option<usize>,
     pub preserve_parentheses: bool,
 }
-impl Default for Expressions {
-    fn default() -> Self {
-        Self {
+impl Default for Expressions
+{
+    fn default() -> Self
+    {
+        Self
+        {
             binary_operator_position: OperatorPosition::Preserve,
-            binary_operator_indent: OperatorIndent::Aligned,
-            condition_layout: Layout::Preserve,
-            chain_layout: Layout::Preserve,
-            if_spacing: None,
-            preserve_parentheses: true,
+            binary_operator_indent:   OperatorIndent::Aligned,
+            condition_layout:         Layout::Preserve,
+            chain_layout:             Layout::Preserve,
+            if_spacing:               None,
+            preserve_parentheses:     true,
         }
     }
 }
-impl Expressions {
-    pub fn validate(&self) -> Result<(), Error> {
-        if self.if_spacing.is_some_and(|s| !(1..=4).contains(&s)) || !self.preserve_parentheses {
+impl Expressions
+{
+    pub fn validate(&self) -> Result<(), Error>
+    {
+        if self
+            .if_spacing
+            .is_some_and(|s| !(1..=4).contains(&s))
+            || !self.preserve_parentheses
+        {
             return Err(Error::Invalid(
-                "expressions.if_spacing must be 1–4 and preserve_parentheses must be true".into(),
-            ));
+                    "expressions.if_spacing must be 1–4 and preserve_parentheses must be true".into(),
+                ));
         }
         Ok(())
     }
@@ -153,40 +165,47 @@ pub struct Numeric {
     pub decimal_group_size: usize,
     pub preserve_suffixes: bool,
 }
-impl Default for Numeric {
-    fn default() -> Self {
-        Self {
-            hex_literal_case: HexCase::Preserve,
-            hex_grouping: false,
-            hex_group_size: 4,
-            binary_grouping: false,
-            binary_group_size: 4,
-            decimal_grouping: false,
+impl Default for Numeric
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            hex_literal_case:   HexCase::Preserve,
+            hex_grouping:       false,
+            hex_group_size:     4,
+            binary_grouping:    false,
+            binary_group_size:  4,
+            decimal_grouping:   false,
             decimal_group_size: 3,
-            preserve_suffixes: true,
+            preserve_suffixes:  true,
         }
     }
 }
-impl Numeric {
-    pub fn enabled(&self) -> bool {
-        self.hex_literal_case != HexCase::Preserve
-            || self.hex_grouping
-            || self.binary_grouping
-            || self.decimal_grouping
+impl Numeric
+{
+    pub fn enabled(&self) -> bool
+    {
+        self.hex_literal_case
+        != HexCase::Preserve
+        || self.hex_grouping
+        || self.binary_grouping
+        || self.decimal_grouping
     }
-    pub fn validate(&self) -> Result<(), Error> {
+    pub fn validate(&self) -> Result<(), Error>
+    {
         if !self.preserve_suffixes
             || [
                 self.hex_group_size,
                 self.binary_group_size,
                 self.decimal_group_size,
             ]
-            .iter()
-            .any(|s| !(1..=32).contains(s))
+                .iter()
+                .any(|s| !(1..=32).contains(s))
         {
             return Err(Error::Invalid(
-                "numeric group sizes must be 1–32 and preserve_suffixes must be true".into(),
-            ));
+                    "numeric group sizes must be 1–32 and preserve_suffixes must be true".into(),
+                ));
         }
         Ok(())
     }
@@ -201,27 +220,33 @@ pub struct Comments {
     pub format_doc_code: bool,
     pub preserve_ascii_art: bool,
 }
-impl Default for Comments {
-    fn default() -> Self {
-        Self {
-            wrap: false,
-            max_width: 100,
-            align_trailing: false,
+impl Default for Comments
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            wrap:                   false,
+            max_width:              100,
+            align_trailing:         false,
             preserve_documentation: true,
-            format_doc_code: false,
-            preserve_ascii_art: true,
+            format_doc_code:        false,
+            preserve_ascii_art:     true,
         }
     }
 }
-impl Comments {
-    pub fn validate(&self) -> Result<(), Error> {
+impl Comments
+{
+    pub fn validate(&self) -> Result<(), Error>
+    {
         if self.wrap
             || self.format_doc_code
             || !self.preserve_documentation
             || !self.preserve_ascii_art
             || !(20..=1000).contains(&self.max_width)
         {
-            return Err(Error::Invalid("comment rewriting is unsupported; keep wrap/format_doc_code=false, preserve_documentation/preserve_ascii_art=true, max_width=20–1000".into()));
+            return Err(Error::Invalid("comment rewriting is unsupported; keep wrap/format_doc_code=false, preserve_documentation/preserve_ascii_art=true, max_width=20–1000"
+                .into()));
         }
         Ok(())
     }
@@ -232,11 +257,14 @@ pub struct Performance {
     pub parallel: bool,
     pub threads: usize,
 }
-impl Default for Performance {
-    fn default() -> Self {
-        Self {
+impl Default for Performance
+{
+    fn default() -> Self
+    {
+        Self
+        {
             parallel: true,
-            threads: 0,
+            threads:  0,
         }
     }
 }
@@ -253,23 +281,28 @@ pub struct Safety {
     pub reject_invalid_input: bool,
     pub fail_on_validation_error: bool,
 }
-impl Default for Safety {
-    fn default() -> Self {
-        Self {
-            preserve_macros: true,
-            preserve_strings: true,
-            preserve_comments: true,
-            preserve_attributes: true,
-            validate_syntax: true,
-            validate_tokens: true,
-            validate_idempotence: true,
-            reject_invalid_input: true,
+impl Default for Safety
+{
+    fn default() -> Self
+    {
+        Self
+        {
+            preserve_macros:          true,
+            preserve_strings:         true,
+            preserve_comments:        true,
+            preserve_attributes:      true,
+            validate_syntax:          true,
+            validate_tokens:          true,
+            validate_idempotence:     true,
+            reject_invalid_input:     true,
             fail_on_validation_error: true,
         }
     }
 }
-impl Safety {
-    pub fn validate(&self) -> Result<(), Error> {
+impl Safety
+{
+    pub fn validate(&self) -> Result<(), Error>
+    {
         if ![
             self.preserve_macros,
             self.preserve_strings,
@@ -281,12 +314,12 @@ impl Safety {
             self.reject_invalid_input,
             self.fail_on_validation_error,
         ]
-        .iter()
-        .all(|v| *v)
+            .iter()
+            .all(|v| *v)
         {
             return Err(Error::Invalid(
-                "all safety settings are mandatory and must remain true".into(),
-            ));
+                    "all safety settings are mandatory and must remain true".into(),
+                ));
         }
         Ok(())
     }
