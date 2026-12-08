@@ -9,6 +9,16 @@ binary operators and conditions, operand columns, method/await chains, list
 wrapping, trailing comments and integer grouping/case. Rustfmt is an optional
 preprocessor. This is still a young formatter: read the limitations below.
 
+## Development Status
+
+**Experimental — Active Development**
+
+rustfmt-next is currently undergoing extensive real-world testing on systems programming, graphics, and low-level Rust projects.
+
+The project is publicly available for evaluation, but official releases and crates.io publication are intentionally postponed until formatting correctness, performance, and configuration stability have been sufficiently validated.
+
+Use at your own risk. Breaking changes may occur before the first stable release.
+
 ## Build and try locally
 
 Requires stable Rust with Cargo, rustfmt and clippy. Tree-sitter also requires a
