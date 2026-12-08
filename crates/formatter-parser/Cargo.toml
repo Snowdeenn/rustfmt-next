@@ -1,0 +1,14 @@
+[package]
+name = "rustfmt-next-parser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Conservative syntax-aware Rust formatting: parser"
+readme = "README.md"
+[dependencies]
+tree-sitter.workspace = true
+tree-sitter-rust.workspace = true
+thiserror.workspace = true
+
+[lib]
+name = "formatter_parser"
